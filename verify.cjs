@@ -73,7 +73,9 @@ const citat = 'Språkliga strukturer och normer. Stavning, meningsbyggnad, styck
 koll(html.includes(citat), 'Lgr22-citatet är inte ordagrant');
 koll(html.includes('SV.7-9.1.6'), 'Lgr22-koden saknas');
 koll(/lang="sv"/.test(html), 'html lang=sv saknas');
-koll(!/https?:\/\/(?!www\.skolappar\.org)/.test(html.replace(/https?:\/\/www\.skolappar\.org[^"]*/g, '')), 'html innehåller en extern adress');
+/* canonical, og:url och delningsbild (appens egen adress och katalogens bild) och länken till katalogsidan är metadata och länkar, inget som laddas */
+const DELNING = /(href|content)="https:\/\/(skrivkoden|www)\.skolappar\.org\/[^"]*"/g;
+koll(!/https?:\/\/(?!www\.skolappar\.org)/.test(html.replace(DELNING, '').replace(/https?:\/\/www\.skolappar\.org[^"]*/g, '')), 'html innehåller en extern adress');
 koll(app.includes('window.__skriv'), 'testhaken saknas');
 
 console.log(`${n} kontroller, ${fel} fel`);
